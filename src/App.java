@@ -18,6 +18,14 @@ public class App {
         System.out.print("Enter your attendance percentage: ");
         double attendance = scanner.nextDouble();
 
-        
+        // Instantiating Logic class
+        Logic logic = new Logic();
+        String performance = logic.analyzePerformance(grades, attendance);
+        System.out.println("Student Name: " + name);
+        System.out.println("Student ID: " + id);   
+        System.out.println("Class: " + className);
+        System.out.println("Performance: " + performance);
+        scanner.close();
+
     }
 }
