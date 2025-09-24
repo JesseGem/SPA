@@ -27,5 +27,22 @@ public class App {
         System.out.println("Performance: " + performance);
         scanner.close();
 
+        // Validating input
+        if (grades < 0 || grades > 100 || attendance < 0 || attendance > 100) {
+            System.out.println("Invalid input. Grades and attendance must be between 0 and 100.");
+            return;
+        }
+    }
+
+    public static double getValidatedDouble(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            if (scanner.hasNextDouble()) {
+                return scanner.nextDouble();
+            } else {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.next(); // discard bad input
+            }
+        }
     }
 }
